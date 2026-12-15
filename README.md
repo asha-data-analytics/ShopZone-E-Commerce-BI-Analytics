@@ -75,8 +75,7 @@ BRCM College of Engineering & Technology
 Maharshi Dayanand University (MDU)
 ---
 
-## 11. Project Screenshots
----
+
 
 ## 11. Project Screenshots
 
