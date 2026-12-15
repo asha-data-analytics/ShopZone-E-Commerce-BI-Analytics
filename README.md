@@ -74,4 +74,3 @@ B.Tech – Computer Science & Engineering
 BRCM College of Engineering & Technology  
 Maharshi Dayanand University (MDU)
 
-**Organization:** SORTIQ SOLUTION PVT. LTD.
