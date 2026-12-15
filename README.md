@@ -73,4 +73,40 @@ Open the `.pbix` file inside the `powerbi` folder using Power BI Desktop.
 B.Tech – Computer Science & Engineering  
 BRCM College of Engineering & Technology  
 Maharshi Dayanand University (MDU)
+---
+
+## 11. Project Screenshots
+---
+
+## 11. Project Screenshots
+
+### Homepage
+![Homepage](screenshots/Screenshot%202026-12-15%20155441.png)
+
+### Login Page
+![Login](screenshots/Screenshot%202026-12-15%20155814.png)
+
+### Products Page
+![Products](screenshots/Screenshot%202026-12-15%20155915.png)
+
+### Cart Page
+![Cart](screenshots/Screenshot%202026-12-15%20160007.png)
+
+### Checkout Page
+![Checkout](screenshots/Screenshot%202026-12-15%20160051.png)
+
+### Payment Page
+![Payment](screenshots/Screenshot%202026-12-15%20160139.png)
+
+### My Account & Orders
+![Account](screenshots/Screenshot%202026-12-15%20160254.png)
+
+### AI Shopping Assistant
+![AI Assistant](screenshots/Screenshot%202026-12-15%20160350.png)
+
+### Voice Search
+![Voice Search](screenshots/Screenshot%202026-12-15%20160426.png)
+
+### Power BI Dashboard
+![Power BI](screenshots/Screenshot%202026-12-15%20160457.png)
 
