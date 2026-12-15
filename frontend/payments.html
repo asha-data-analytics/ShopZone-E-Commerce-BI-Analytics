@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | ShopZone</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F0FC;
+            color: #292235;
+        }
+
+        header {
+            background: #38245C;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #BBA4E5;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            color: #38245C;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777080;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary-card p {
+            color: #777080;
+            margin-bottom: 10px;
+        }
+
+        .summary-card h2 {
+            color: #38245C;
+        }
+
+        .table-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #E5DCEF;
+        }
+
+        th {
+            background: #F5F0FC;
+            color: #38245C;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .completed {
+            background: #DDF5E5;
+            color: #187A3D;
+        }
+
+        .pending {
+            background: #FFF0CC;
+            color: #936500;
+        }
+
+        .failed {
+            background: #FFE0E0;
+            color: #B42318;
+        }
+
+        .refunded {
+            background: #E5DCEF;
+            color: #38245C;
+        }
+
+        .message {
+            text-align: center;
+            padding: 25px;
+            color: #777080;
+        }
+
+        footer {
+            background: #38245C;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ShopZone</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="orders.html">My Orders</a>
+        <a href="payments.html">Payments</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>Payment History</h1>
+    <p class="subtitle">View all payment transactions from ShopZone.</p>
+
+    <div class="summary">
+        <div class="summary-card">
+            <p>Total Transactions</p>
+            <h2 id="totalPayments">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Completed Payments</p>
+            <h2 id="completedPayments">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Pending Payments</p>
+            <h2 id="pendingPayments">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Total Payment Amount</p>
+            <h2 id="totalAmount">₹0</h2>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Order ID</th>
+                    <th>Payment Method</th>
+                    <th>Amount</th>
+                    <th>Payment Status</th>
+                    <th>Payment Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentsTable">
+                <tr>
+                    <td colspan="6" class="message">Loading payments...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 ShopZone. All Rights Reserved.
+</footer>
+
+<script>
+    const API_URL = "http://localhost:5000/api/payments";
+
+    function formatCurrency(amount) {
+        return Number(amount).toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 2
+        });
+    }
+
+    function formatDate(date) {
+        return new Date(date).toLocaleString("en-IN");
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return entities[char];
+        });
+    }
+
+    async function loadPayments() {
+        const table = document.getElementById("paymentsTable");
+
+        try {
+            const response = await fetch(API_URL);
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error("Unable to load payments");
+            }
+
+            const payments = result.data || [];
+
+            document.getElementById("totalPayments").textContent =
+                payments.length;
+
+            document.getElementById("completedPayments").textContent =
+                payments.filter(p => p.payment_status === "Completed").length;
+
+            document.getElementById("pendingPayments").textContent =
+                payments.filter(p => p.payment_status === "Pending").length;
+
+            const total = payments.reduce(
+                (sum, p) => sum + Number(p.amount || 0), 0
+            );
+
+            document.getElementById("totalAmount").textContent =
+                formatCurrency(total);
+
+            if (payments.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="message">
+                            No payment records found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            table.innerHTML = payments.map(payment => {
+                const status = String(payment.payment_status || "Pending");
+                const statusClass = status.toLowerCase();
+
+                return `
+                    <tr>
+                        <td>#${escapeHTML(payment.payment_id)}</td>
+                        <td>#${escapeHTML(payment.order_id)}</td>
+                        <td>${escapeHTML(payment.payment_method)}</td>
+                        <td>${formatCurrency(payment.amount)}</td>
+                        <td>
+                            <span class="status ${escapeHTML(statusClass)}">
+                                ${escapeHTML(status)}
+                            </span>
+                        </td>
+                        <td>${escapeHTML(formatDate(payment.payment_date))}</td>
+                    </tr>
+                `;
+            }).join("");
+
+        } catch (error) {
+            console.error("Payment Error:", error);
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6" class="message">
+                        Unable to load payments. Please check the backend server.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    loadPayments();
+</script>
+
+</body>
+</html>

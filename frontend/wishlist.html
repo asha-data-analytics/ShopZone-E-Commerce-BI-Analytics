@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone | My Wishlist</title>
+
+    <style>
+        :root {
+            --primary: #38245C;
+            --secondary: #7655A5;
+            --background: #F5F0FC;
+            --white: #FFFFFF;
+            --text: #292235;
+            --muted: #777080;
+            --border: #E5DCEF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #BBA4E5;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #BBA4E5;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: var(--muted);
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .wishlist-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 3px 12px rgba(56, 36, 92, 0.06);
+        }
+
+        .wishlist-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background: #FAF8FD;
+            border-radius: 8px;
+        }
+
+        .wishlist-card h3 {
+            margin: 14px 0 8px;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .price {
+            color: var(--primary);
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .card-actions button {
+            flex: 1;
+            border: none;
+            padding: 10px 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .remove-btn {
+            background: #EEE8F8;
+            color: var(--primary);
+        }
+
+        .card-actions button:hover {
+            opacity: 0.85;
+        }
+
+        .empty-state {
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .empty-state h2 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 900px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .wishlist-card img {
+                height: 130px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🛍️ Shop<span>Zone</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="orders.html">My Orders</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>♡ My Wishlist</h1>
+            <p>Your favourite products, all in one place.</p>
+        </div>
+
+        <div id="wishlistContainer" class="wishlist-grid"></div>
+
+    </main>
+
+    <footer>
+        © 2026 ShopZone. All Rights Reserved.
+    </footer>
+
+    <script>
+        const wishlistContainer =
+            document.getElementById("wishlistContainer");
+
+        let wishlist = [];
+        let cart = [];
+
+        function loadData() {
+            try {
+                const savedWishlist =
+                    JSON.parse(localStorage.getItem("shopzoneWishlist") || "[]");
+
+                const savedCart =
+                    JSON.parse(localStorage.getItem("shopzoneCart") || "[]");
+
+                wishlist = Array.isArray(savedWishlist) ? savedWishlist : [];
+                cart = Array.isArray(savedCart) ? savedCart : [];
+
+            } catch (error) {
+                wishlist = [];
+                cart = [];
+            }
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+        function displayWishlist() {
+
+            if (wishlist.length === 0) {
+                wishlistContainer.className = "";
+
+                wishlistContainer.innerHTML = `
+                    <div class="empty-state">
+                        <h2>Your Wishlist is Empty ♡</h2>
+                        <p>
+                            Save your favourite products here
+                            and shop them whenever you like.
+                        </p>
+                        <a href="products.html" class="shop-btn">
+                            Explore Products
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            wishlistContainer.className = "wishlist-grid";
+
+            wishlistContainer.innerHTML = wishlist.map((product, index) => {
+
+                const name = escapeHTML(product.name || "Product");
+                const image = escapeHTML(product.image || "");
+                const price = Number(product.price);
+
+                const formattedPrice = Number.isFinite(price)
+                    ? "₹" + price.toLocaleString("en-IN")
+                    : "Price unavailable";
+
+                return `
+                    <div class="wishlist-card">
+                        <img src="${image}" alt="${name}"
+                             onerror="this.style.display='none'">
+
+                        <h3>${name}</h3>
+                        <p class="price">${formattedPrice}</p>
+
+                        <div class="card-actions">
+                            <button class="add-btn"
+                                onclick="addToCart(${index})">
+                                Add to Cart
+                            </button>
+
+                            <button class="remove-btn"
+                                onclick="removeFromWishlist(${index})">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function addToCart(index) {
+            const product = wishlist[index];
+
+            if (!product) return;
+
+            const existing = cart.find(item =>
+                item.name === product.name
+            );
+
+            if (existing) {
+                existing.quantity =
+                    (Number(existing.quantity) || 0) + 1;
+            } else {
+                cart.push({
+                    name: product.name,
+                    price: Number(product.price),
+                    quantity: 1
+                });
+            }
+
+            try {
+                localStorage.setItem(
+                    "shopzoneCart",
+                    JSON.stringify(cart)
+                );
+
+                alert(product.name + " added to cart!");
+            } catch (error) {
+                alert("Unable to save cart. Please try again.");
+            }
+        }
+
+        function removeFromWishlist(index) {
+            wishlist.splice(index, 1);
+
+            localStorage.setItem(
+                "shopzoneWishlist",
+                JSON.stringify(wishlist)
+            );
+
+            displayWishlist();
+        }
+
+        loadData();
+        displayWishlist();
+    </script>
+
+</body>
+</html>

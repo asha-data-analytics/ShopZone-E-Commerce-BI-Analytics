@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone | My Account</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .account-page {
+            min-height: 70vh;
+            padding: 45px 15px;
+            background: #F5F0FC;
+        }
+
+        .account-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #E5DCEF;
+            box-shadow: 0 8px 25px rgba(56, 36, 92, 0.08);
+        }
+
+        .account-container h1 {
+            color: #38245C;
+            margin-bottom: 10px;
+        }
+
+        .account-subtitle {
+            color: #777080;
+            margin-bottom: 25px;
+        }
+
+        .profile-card {
+            background: #F5F0FC;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar {
+            width: 65px;
+            height: 65px;
+            background: #7655A5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .profile-card h2 {
+            color: #38245C;
+            margin-bottom: 7px;
+        }
+
+        .profile-card p {
+            color: #777080;
+            margin: 5px 0;
+        }
+
+        .account-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .account-links a {
+            padding: 17px;
+            background: #F5F0FC;
+            border: 1px solid #E5DCEF;
+            border-radius: 10px;
+            color: #38245C;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .account-links a:hover {
+            background: #E5D3FF;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 13px;
+            background: #7655A5;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .logout-btn:hover {
+            background: #38245C;
+        }
+
+        .account-message {
+            text-align: center;
+            margin-top: 15px;
+            color: #38245C;
+        }
+
+        @media (max-width: 480px) {
+            .account-links {
+                grid-template-columns: 1fr;
+            }
+
+            .account-container {
+                padding: 20px;
+            }
+        }
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #F5F0FC;
+    border: 1px solid #E5DCEF;
+    border-radius: 12px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #777080;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #38245C;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.recent-orders {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.recent-orders h2 {
+    color: #38245C;
+    margin-bottom: 15px;
+}
+
+.recent-order-item {
+    background: #F5F0FC;
+    border: 1px solid #E5DCEF;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.recent-order-item p {
+    margin: 5px 0;
+    color: #777080;
+}
+
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PROFESSIONAL ACCOUNT DASHBOARD */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #F5F0FC, #E9DDF8);
+    border: 1px solid #E5DCEF;
+    border-radius: 16px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(56, 36, 92, 0.12);
+}
+
+.stat-card h3 {
+    color: #777080;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: #38245C;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.recent-orders {
+    background: #FFFFFF;
+    border: 1px solid #E5DCEF;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 4px 15px rgba(56, 36, 92, 0.05);
+}
+
+.recent-orders h2 {
+    color: #38245C;
+    margin-bottom: 20px;
+}
+
+.recent-order-item {
+    background: #F9F6FD;
+    border: 1px solid #E5DCEF;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
+
+.recent-order-item:hover {
+    border-color: #BBA4E5;
+}
+
+.recent-order-item p {
+    margin: 7px 0;
+    color: #625A70;
+}
+
+@media (max-width: 600px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            Shop<span>Zone</span>
+            <small>Shopping Made Simple</small>
+        </div>
+
+        <div class="header-actions">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+        </div>
+
+    </header>
+
+    <!-- ACCOUNT PAGE -->
+    <main class="account-page">
+
+        <div class="account-container">
+
+            <h1>My Account</h1>
+
+            <p class="account-subtitle">
+                Welcome to your ShopZone account!
+            </p>
+
+            <div class="profile-card">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <h2 id="profileName">Customer</h2>
+
+                <p id="profileEmail">Email not available</p>
+
+                <p>ShopZone Customer</p>
+
+            </div>
+
+<div class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Orders</h3>
+        <p id="totalOrders">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Spending</h3>
+        <p id="totalSpending">₹0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Orders</h3>
+        <p id="pendingOrders">0</p>
+    </div>
+
+</div>
+
+<div class="recent-orders">
+    <h2>Recent Orders</h2>
+    <div id="recentOrders">
+        Loading orders...
+    </div>
+</div>
+
+            <div class="account-links">
+
+                <a href="orders.html">
+                    📦 My Orders
+                </a>
+
+                <a href="wishlist.html">
+                    ❤️ My Wishlist
+                </a>
+
+                <a href="products.html">
+                    🛍️ Continue Shopping
+                </a>
+
+                <a href="cart.html">
+                    🛒 My Cart
+                </a>
+
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+            <p id="accountMessage" class="account-message"></p>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>ShopZone</h2>
+        <p>Shopping Made Simple</p>
+        <p>© 2026 ShopZone. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        // GET CURRENT USER
+        let currentUser = null;
+
+        try {
+            currentUser = JSON.parse(
+                localStorage.getItem("shopzoneCurrentUser")
+            );
+        } catch (error) {
+            currentUser = null;
+        }
+
+        // CHECK LOGIN
+        if (!currentUser || !currentUser.email) {
+
+            alert("Please login first.");
+
+            window.location.href = "login.html";
+
+        } else {
+
+            document.getElementById("profileName").textContent =
+                currentUser.name;
+
+            document.getElementById("profileEmail").textContent =
+                currentUser.email;
+
+            document.getElementById("profileAvatar").textContent =
+                currentUser.name.charAt(0).toUpperCase();
+
+        }
+
+// LOAD CUSTOMER DASHBOARD
+// LOAD CUSTOMER DASHBOARD
+async function loadCustomerDashboard() {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("shopzoneCurrentUser") || "null"
+    );
+
+    if (!loggedInUser || !loggedInUser.email) return;
+
+    try {
+        // Step 1: Fetch customer using login email
+        const customerResponse = await fetch(
+            `http://localhost:5000/api/customers/by-email?email=${encodeURIComponent(loggedInUser.email)}`
+        );
+
+        const customerResult = await customerResponse.json();
+
+        if (!customerResponse.ok || !customerResult.success) {
+            throw new Error("Customer not found");
+        }
+
+        const customerId = Number(customerResult.data.customer_id);
+
+        // Step 2: Fetch orders
+        const response = await fetch(
+            "http://localhost:5000/api/orders"
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Unable to load orders");
+        }
+
+        const allOrders = Array.isArray(result.data)
+            ? result.data : [];
+
+        const customerOrders = allOrders.filter(
+            order => Number(order.customer_id) === customerId
+        );
+
+        const validOrders = customerOrders.filter(
+            order => order.order_status !== "Cancelled"
+        );
+
+        const totalSpending = validOrders.reduce(
+            (sum, order) =>
+                sum + Number(order.total_amount || 0),
+            0
+        );
+
+        const pendingCount = customerOrders.filter(
+            order => order.order_status === "Pending"
+        ).length;
+
+        document.getElementById("totalOrders").textContent =
+            customerOrders.length;
+
+        document.getElementById("totalSpending").textContent =
+            "₹" + totalSpending.toLocaleString("en-IN");
+
+        document.getElementById("pendingOrders").textContent =
+            pendingCount;
+
+        const recentOrders = document.getElementById("recentOrders");
+
+        if (customerOrders.length === 0) {
+            recentOrders.textContent = "No orders found.";
+            return;
+        }
+
+        recentOrders.innerHTML = customerOrders
+            .slice(0, 5)
+            .map(order => `
+                <div class="recent-order-item">
+                    <p><strong>Order #${Number(order.order_id)}</strong></p>
+                    <p>Amount: ₹${Number(order.total_amount).toLocaleString("en-IN")}</p>
+                    <p>Status: ${order.order_status}</p>
+                </div>
+            `).join("");
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("recentOrders").textContent =
+            "Unable to load dashboard data.";
+    }
+}
+
+loadCustomerDashboard();
+// LOAD CUSTOMER DASHBOARD
+async function loadCustomerDashboard() {
+
+    try {
+        // Step 1: Find customer using logged-in email
+        const customerResponse = await fetch(
+            "http://localhost:5000/api/customers/by-email?email=" +
+            encodeURIComponent(currentUser.email)
+        );
+
+        const customerResult = await customerResponse.json();
+
+        if (!customerResponse.ok || !customerResult.success) {
+            throw new Error("Customer not found in database");
+        }
+
+        const customerId = Number(
+            customerResult.data.customer_id
+        );
+
+        // Step 2: Fetch orders
+        const response = await fetch(
+            "http://localhost:5000/api/orders"
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Unable to load orders");
+        }
+
+        const allOrders = Array.isArray(result.data)
+            ? result.data : [];
+
+        // Step 3: Filter logged-in customer's orders
+        const customerOrders = allOrders.filter(
+            order => Number(order.customer_id) === customerId
+        );
+
+        const validOrders = customerOrders.filter(
+            order => order.order_status !== "Cancelled"
+        );
+
+        const totalSpending = validOrders.reduce(
+            (sum, order) =>
+                sum + Number(order.total_amount || 0),
+            0
+        );
+
+        const pendingCount = customerOrders.filter(
+            order => order.order_status === "Pending"
+        ).length;
+
+        // Step 4: Update dashboard cards
+        document.getElementById("totalOrders").textContent =
+            customerOrders.length;
+
+        document.getElementById("totalSpending").textContent =
+            "₹" + totalSpending.toLocaleString("en-IN");
+
+        document.getElementById("pendingOrders").textContent =
+            pendingCount;
+
+        // Step 5: Show recent orders
+        const recentOrders =
+            document.getElementById("recentOrders");
+
+        if (customerOrders.length === 0) {
+            recentOrders.textContent = "No orders found.";
+            return;
+        }
+
+        recentOrders.innerHTML = customerOrders
+            .slice(0, 5)
+            .map(order => `
+                <div class="recent-order-item">
+                    <p><strong>Order #${Number(order.order_id)}</strong></p>
+                    <p>Amount: ₹${Number(order.total_amount).toLocaleString("en-IN")}</p>
+                    <p>Status: ${order.order_status}</p>
+                </div>
+            `).join("");
+
+    } catch (error) {
+
+        console.error("Dashboard Error:", error);
+
+        document.getElementById("recentOrders").textContent =
+            "Unable to load dashboard data.";
+    }
+}
+
+loadCustomerDashboard();
+        // LOGOUT
+        function logout() {
+
+            localStorage.removeItem("shopzoneCurrentUser");
+
+            alert("You have been logged out.");
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

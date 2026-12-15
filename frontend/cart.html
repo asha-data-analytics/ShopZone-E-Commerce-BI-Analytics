@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone | Shopping Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .cart-page {
+            padding: 35px 5%;
+            min-height: 70vh;
+            background: #F5F0FC;
+        }
+
+        .cart-page h1 {
+            color: #38245C;
+            margin-bottom: 25px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-items,
+        .cart-summary {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #E5DCEF;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #E5DCEF;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item h3 {
+            color: #38245C;
+            font-size: 16px;
+        }
+
+        .cart-item p {
+            color: #7655A5;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-controls button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #E5D3FF;
+            color: #38245C;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .quantity-controls button:hover {
+            background: #BBA4E5;
+        }
+
+        .remove-btn {
+            background: #FCE8EF;
+            color: #A3264A;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #F8D5E1;
+        }
+
+        .cart-summary h2 {
+            color: #38245C;
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 15px 0;
+            color: #777080;
+        }
+
+        .summary-total {
+            border-top: 1px solid #E5DCEF;
+            padding-top: 15px;
+            color: #38245C;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 25px;
+            background: #7655A5;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: #38245C;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 22px;
+            background: #7655A5;
+            color: white;
+            text-decoration: none;
+            border-radius: 22px;
+        }
+
+        .continue-btn:hover {
+            background: #38245C;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 15px;
+            background: white;
+            border-radius: 12px;
+            color: #777080;
+        }
+
+        .empty-cart h2 {
+            color: #38245C;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 750px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            Shop<span>Zone</span>
+            <small>Shopping Made Simple</small>
+        </div>
+
+        <div class="header-actions">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="orders.html">My Orders</a>
+            <a href="cart.html">Cart</a>
+        </div>
+
+    </header>
+
+    <!-- CART SECTION -->
+    <main class="cart-page">
+
+        <h1>🛒 Your Shopping Cart</h1>
+
+        <div id="cartContent"></div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>ShopZone</h2>
+        <p>Shopping Made Simple</p>
+        <p>© 2026 ShopZone. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        const cartContent = document.getElementById("cartContent");
+
+        let cart = [];
+
+        // LOAD CART
+        function loadCart() {
+
+            try {
+                const savedCart = JSON.parse(
+                    localStorage.getItem("shopzoneCart") || "[]"
+                );
+
+                cart = Array.isArray(savedCart) ? savedCart : [];
+
+            } catch (error) {
+                cart = [];
+            }
+        }
+
+        // SAVE CART
+        function saveCart() {
+
+            try {
+                localStorage.setItem(
+                    "shopzoneCart",
+                    JSON.stringify(cart)
+                );
+
+            } catch (error) {
+                alert("Unable to save cart. Please try again.");
+            }
+        }
+
+        // FORMAT PRICE
+        function formatPrice(price) {
+            return "₹" + Number(price).toLocaleString("en-IN");
+        }
+
+        // DISPLAY CART
+        function renderCart() {
+
+            if (cart.length === 0) {
+
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+
+                        <h2>Your Cart is Empty!</h2>
+
+                        <p>
+                            Looks like you haven't added
+                            any products yet.
+                        </p>
+
+                        <a href="products.html" class="continue-btn">
+                            Continue Shopping
+                        </a>
+
+                    </div>
+                `;
+
+                return;
+            }
+
+            let subtotal = 0;
+            let totalItems = 0;
+
+            let itemsHTML = cart.map((item, index) => {
+
+                const price = Math.max(0, Number(item.price) || 0);
+
+                const quantity = Math.max(
+                    1,
+                    Math.floor(Number(item.quantity) || 1)
+                );
+
+                const itemTotal = price * quantity;
+
+                subtotal += itemTotal;
+                totalItems += quantity;
+
+                return `
+                    <div class="cart-item">
+
+                        <div>
+
+                            <h3>${escapeHTML(item.name || "Product")}</h3>
+
+                            <p>${formatPrice(price)}</p>
+
+                            <div class="quantity-controls">
+
+                                <button
+                                    onclick="changeQuantity(${index}, -1)">
+                                    −
+                                </button>
+
+                                <span>${quantity}</span>
+
+                                <button
+                                    onclick="changeQuantity(${index}, 1)">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <strong>${formatPrice(itemTotal)}</strong>
+
+                            <br><br>
+
+                            <button
+                                class="remove-btn"
+                                onclick="removeItem(${index})">
+
+                                Remove
+
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("");
+
+            cartContent.innerHTML = `
+
+                <div class="cart-layout">
+
+                    <div class="cart-items">
+
+                        <h2>Cart Items (${totalItems})</h2>
+
+                        ${itemsHTML}
+
+                    </div>
+
+                    <div class="cart-summary">
+
+                        <h2>Order Summary</h2>
+
+                        <div class="summary-row">
+
+                            <span>Total Items</span>
+
+                            <span>${totalItems}</span>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Subtotal</span>
+
+                            <span>${formatPrice(subtotal)}</span>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Delivery</span>
+
+                            <span>FREE</span>
+
+                        </div>
+
+                        <div class="summary-row summary-total">
+
+                            <span>Total</span>
+
+                            <span>${formatPrice(subtotal)}</span>
+
+                        </div>
+
+                        <button
+                            class="checkout-btn"
+                            onclick="goToCheckout()">
+
+                            Proceed to Checkout
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+        }
+
+        // PREVENT HTML INJECTION
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, function(char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+
+            });
+        }
+
+        // CHANGE QUANTITY
+        function changeQuantity(index, change) {
+
+            if (!cart[index]) return;
+
+            const currentQuantity = Math.max(
+                1,
+                Math.floor(Number(cart[index].quantity) || 1)
+            );
+
+            const newQuantity = currentQuantity + change;
+
+            if (newQuantity <= 0) {
+                removeItem(index);
+                return;
+            }
+
+            cart[index].quantity = newQuantity;
+
+            saveCart();
+            renderCart();
+        }
+
+        // REMOVE PRODUCT
+        function removeItem(index) {
+
+            if (!cart[index]) return;
+
+            cart.splice(index, 1);
+
+            saveCart();
+            renderCart();
+        }
+
+        // CHECKOUT
+        function goToCheckout() {
+
+            if (cart.length === 0) {
+
+                alert("Your cart is empty!");
+
+                return;
+            }
+
+            window.location.href = "checkout.html";
+        }
+
+        // INITIALIZE
+        loadCart();
+        renderCart();
+
+    </script>
+
+</body>
+</html>

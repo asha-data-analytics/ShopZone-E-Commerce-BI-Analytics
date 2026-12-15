@@ -1,0 +1,6 @@
+review_id,customer_id,product_id,rating,review_text,review_date
+1,1,5,5,"Excellent product and quality.","2026-12-07 09:38:07"
+2,2,3,4,"Good performance and value.","2026-12-07 09:38:07"
+3,3,4,5,"Very useful product.","2026-12-07 09:38:07"
+4,4,2,4,"Nice product, satisfied with purchase.","2026-12-07 09:38:07"
+5,5,6,5,"Great quality and fast delivery.","2026-12-07 09:38:07"

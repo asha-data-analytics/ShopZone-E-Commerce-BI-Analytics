@@ -1,0 +1,1131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone | Products</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #F5F0FC !important;
+    color: #38245C;
+    font-family: Arial, sans-serif;
+}
+
+.header .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 650px;
+    flex: 1;
+    padding: 6px 8px 6px 14px;
+    background: #fff;
+    border: 1px solid #DCCCED;
+    border-radius: 12px;
+    overflow: visible;
+}
+
+.header .search-box input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 8px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #38245C;
+}
+
+#voiceSearchButton {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    background: #F5F0FC;
+    color: #38245C;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#voiceSearchButton:hover { background: #E9DFF5; }
+
+#voiceSearchButton.listening {
+    background: #38245C;
+    color: white;
+}
+
+#searchButton {
+    flex: 0 0 auto;
+    width: auto;
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    background: #7655A5;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#searchButton:hover { background: #38245C; }
+
+.search-history-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    min-width: 260px;
+    background: white;
+    border: 1px solid #e5e0eb;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(35,20,55,.16);
+    z-index: 99999;
+    overflow: hidden;
+    color: #29213a;
+}
+
+.search-history-dropdown.show { display: block; }
+
+.search-history-title {
+    padding: 13px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #77717f;
+    border-bottom: 1px solid #eee;
+}
+
+.search-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+.search-history-item:hover { background: #f8f5fc; }
+
+.search-history-text {
+    flex: 1;
+    font-size: 14px;
+    color: #38245C;
+    overflow-wrap: anywhere;
+}
+
+.remove-history {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 7px;
+    background: #f1eafa;
+    color: #38245C;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.remove-history:hover { background: #e2d2f5; }
+
+.clear-search-history {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-top: 1px solid #eee;
+    background: #faf9fc;
+    color: #7655A5;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.clear-search-history:hover { background: #f1eafa; }
+
+.catalog-page {
+    min-height: 80vh;
+    padding: 38px 5%;
+    background: #F5F0FC !important;
+}
+
+.catalog-heading { margin-bottom: 28px; }
+
+.catalog-heading h1 {
+    font-size: 32px;
+    color: #38245C;
+    margin: 0 0 9px;
+    font-weight: 700;
+}
+
+.catalog-heading p {
+    color: #7655A5;
+    font-size: 15px;
+    margin: 0;
+}
+
+.catalog-controls {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.catalog-controls input,
+.catalog-controls select {
+    padding: 14px 16px;
+    border: 1px solid #DCCCED;
+    border-radius: 10px;
+    background: white;
+    color: #38245C;
+    font-size: 14px;
+    outline: none;
+}
+
+.catalog-controls input { flex: 1; min-width: 220px; }
+
+.catalog-controls input:focus,
+.catalog-controls select:focus {
+    border-color: #7655A5;
+    box-shadow: 0 0 0 3px rgba(118,85,165,.12);
+}
+
+.category-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    border: 1px solid #DCCCED;
+    background: white;
+    color: #38245C;
+    border-radius: 25px;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #38245C;
+    color: white;
+    border-color: #38245C;
+}
+
+.catalog-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #7655A5;
+    margin: 25px 0 18px;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
+#resultCount { font-weight: 700; color: #38245C; }
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.catalog-card {
+    background: white;
+    border: 1px solid #E7DDF5;
+    border-radius: 16px;
+    padding: 13px;
+    overflow: hidden;
+    transition: .3s ease;
+    box-shadow: 0 3px 12px rgba(56,36,92,.05);
+}
+
+.catalog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(56,36,92,.13);
+}
+
+.catalog-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 11px;
+    background: #F5F0FC;
+}
+
+.product-detail-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-detail-link h3 {
+    color: #38245C;
+    font-size: 16px;
+    margin: 10px 0 7px;
+    line-height: 1.4;
+}
+
+.product-detail-link:hover h3 { color: #7655A5; }
+
+.catalog-category {
+    color: #7655A5;
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+
+.catalog-rating {
+    color: #A87520;
+    font-size: 13px;
+    margin: 9px 0;
+}
+
+.catalog-price {
+    color: #38245C;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 10px 0 15px;
+}
+
+.product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.catalog-add-btn,
+.wishlist-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.catalog-add-btn {
+    border: none;
+    background: #7655A5;
+    color: white;
+}
+
+.catalog-add-btn:hover { background: #38245C; }
+
+.wishlist-btn {
+    background: #F0EAF8;
+    color: #38245C;
+    border: 1px solid #DCCCED;
+}
+
+.wishlist-btn:hover { background: #E5D9F5; }
+
+.wishlist-btn.active {
+    background: #FFE8EE;
+    color: #D62958;
+    border-color: #FFB6C8;
+}
+
+.wishlist-btn .heart { font-size: 18px; margin-right: 5px; }
+
+.catalog-empty {
+    display: none;
+    text-align: center;
+    color: #7655A5;
+    padding: 65px 15px;
+    background: white;
+    border: 1px solid #E7DDF5;
+    border-radius: 16px;
+    margin-top: 15px;
+}
+
+.catalog-empty h2 { color: #38245C; margin-bottom: 10px; }
+
+@media (max-width: 1000px) {
+    .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .catalog-page { padding: 25px 4%; }
+    .catalog-heading h1 { font-size: 25px; }
+    .catalog-card img { height: 155px; }
+}
+
+@media (max-width: 430px) {
+    .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .catalog-card { padding: 9px; }
+    .catalog-card img { height: 130px; }
+    .catalog-price { font-size: 18px; }
+    .catalog-add-btn, .wishlist-btn { font-size: 12px; padding: 10px 5px; }
+    .header .search-box { gap: 4px; padding: 5px; }
+    #voiceSearchButton { flex-basis: 34px; width: 34px; height: 36px; }
+    #searchButton { height: 36px; padding: 0 10px; font-size: 12px; }
+    .header .search-box input { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        Shop<span>Zone</span>
+        <small>Discover more. Shop smarter.</small>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="productSearch"
+            placeholder="Search products, brands and more..."
+            autocomplete="off">
+
+        <button type="button" id="voiceSearchButton"
+            title="Voice Search" aria-label="Voice Search">
+            <svg viewBox="0 0 24 24" width="21" height="21"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                <path d="M5 10a7 7 0 0 0 14 0"></path>
+                <path d="M12 17v5M8 22h8"></path>
+            </svg>
+        </button>
+
+        <button type="button" id="searchButton">Search</button>
+        <div id="productSearchHistory" class="search-history-dropdown"></div>
+    </div>
+
+    <div class="header-actions">
+        <a href="login.html">Account</a>
+        <a href="orders.html">My Orders</a>
+        <a href="wishlist.html" id="wishlistLink">Wishlist (0)</a>
+        <a href="cart.html" id="cartLink">Cart (0)</a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="products.html">All Products</a>
+    <a href="index.html#categories">Categories</a>
+    <a href="index.html#trending" class="deals">Deals</a>
+</nav>
+
+<main class="catalog-page">
+
+    <div class="catalog-heading">
+        <h1 id="catalogTitle">Explore All Products</h1>
+        <p id="catalogSubtitle">Discover your favourite products at ShopZone.</p>
+    </div>
+
+    <div class="catalog-controls">
+        <input type="text" id="catalogSearch"
+            placeholder="Search products, e.g. mobile, jeans, books..."
+            autocomplete="off">
+
+        <select id="sortProducts">
+            <option value="default">Sort By: Recommended</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+        </select>
+    </div>
+
+    <div class="category-filters">
+        <button class="filter-btn active" data-category="all">All Products</button>
+        <button class="filter-btn" data-category="fashion">Fashion</button>
+        <button class="filter-btn" data-category="electronics">Electronics</button>
+        <button class="filter-btn" data-category="sports">Sports</button>
+        <button class="filter-btn" data-category="beauty">Beauty</button>
+        <button class="filter-btn" data-category="home">Home & Kitchen</button>
+        <button class="filter-btn" data-category="shoes">Shoes</button>
+        <button class="filter-btn" data-category="books">Books</button>
+        <button class="filter-btn" data-category="toys">Toys & Baby</button>
+    </div>
+
+    <div class="catalog-info">
+        <span id="resultCount">Loading products...</span>
+        <span>ShopZone Collection</span>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+    <div class="catalog-empty" id="emptyMessage">
+        <h2>No Products Found</h2>
+        <p>Try another product name or category.</p>
+    </div>
+
+</main>
+
+<footer class="footer">
+    <h2>ShopZone</h2>
+    <p>Discover more. Shop smarter.</p>
+    <p>© 2026 ShopZone. All Rights Reserved.</p>
+    <a href="index.html">Back to Home</a>
+</footer>
+
+<script>
+let products = [];
+
+const categoryNames = {
+    fashion: "Fashion & Clothing",
+    electronics: "Electronics",
+    sports: "Sports & Fitness",
+    beauty: "Beauty & Personal Care",
+    home: "Home & Kitchen",
+    shoes: "Shoes & Accessories",
+    books: "Books & Stationery",
+    toys: "Toys & Baby Products"
+};
+
+const productImages = {
+    "Wireless Headphones": "photo-1505740420928-5e560c06d30e",
+    "Smart Watch": "photo-1523275335684-37898b6baf30",
+    "Laptop": "photo-1496181133206-80ce9b88a853",
+    "Sports Shoes": "photo-1542291026-7eec264c27ff",
+    "Bluetooth Speaker": "photo-1608043152269-423dbba4e7e1",
+    "Classic Cotton T-Shirt": "photo-1521572163474-6864f9cf17ab",
+    "Men's Casual Shirt": "photo-1598033129183-c4f50c736f10",
+    "Women's Denim Jeans": "photo-1541099649105-f69ad21f3246",
+    "Women's Party Dress": "photo-1539008835657-9e8e9680c956",
+    "Smartphone": "photo-1511707171634-5f897ff02aa9",
+    "Premium Laptop": "photo-1496181133206-80ce9b88a853",
+    "Wireless Earbuds": "photo-1606220945770-b5b6c2c55bf1",
+    "Cricket Bat": "photo-1531415074968-036ba1b575da",
+    "Football": "photo-1517466787929-bc90951d0974",
+    "Yoga Mat": "photo-1544367567-0f2fcb009e0b",
+    "Gym Dumbbells": "photo-1583454110551-21f2fa2afe61",
+    "Makeup Kit": "photo-1596462502278-27bfdc403348",
+    "Skincare Set": "photo-1608248543803-ba4f8c70ae0b",
+    "Hair Care Products": "photo-1522335789203-aabd1fc54bc9",
+    "Perfume Collection": "photo-1541643600914-78b084683601",
+    "Modern Sofa": "photo-1555041469-a586c61ea9bc",
+    "Kitchen Appliances Set": "photo-1556911220-bff31c812dba",
+    "Decorative Table Lamp": "photo-1507473885765-e6ed057f782c",
+    "Premium Bedsheet": "photo-1631049307264-da0ec9d70304",
+    "Sports Running Shoes": "photo-1542291026-7eec264c27ff",
+    "Women's Fashion Heels": "photo-1543163521-1bf539c55dd2",
+    "Travel Handbag": "photo-1584917865442-de89df76afd3",
+    "Classic Wrist Watch": "photo-1524805444758-089113d48a6d",
+    "Popular Reading Novel": "photo-1544947950-fa07a98d237f",
+    "Notebook Set": "photo-1531346878377-a5be20888e57",
+    "Pen Collection": "photo-1455390582262-044cdead277a",
+    "Office Supplies Kit": "photo-1453738773917-9c3eff1db985",
+    "Teddy Bear": "photo-1559454403-b8fb88521f11",
+    "Building Blocks Set": "photo-1587654780291-39c9404d746b",
+    "Baby Clothing Set": "photo-1519238263530-99bdd11df2ea",
+    "Family Board Game": "photo-1606503153255-59d8b8b821e8"
+};
+
+const categoryMap = {
+    "Fashion": "fashion",
+    "Electronics": "electronics",
+    "Sports": "sports",
+    "Beauty": "beauty",
+    "Home & Kitchen": "home",
+    "Shoes": "shoes",
+    "Books": "books",
+    "Toys": "toys"
+};
+
+const grid = document.getElementById("catalogGrid");
+const searchInput = document.getElementById("catalogSearch");
+const headerSearch = document.getElementById("productSearch");
+const searchButton = document.getElementById("searchButton");
+const voiceSearchButton = document.getElementById("voiceSearchButton");
+const historyDropdown = document.getElementById("productSearchHistory");
+const sortSelect = document.getElementById("sortProducts");
+const resultCount = document.getElementById("resultCount");
+const emptyMessage = document.getElementById("emptyMessage");
+const cartLink = document.getElementById("cartLink");
+const wishlistLink = document.getElementById("wishlistLink");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const catalogTitle = document.getElementById("catalogTitle");
+const catalogSubtitle = document.getElementById("catalogSubtitle");
+
+const SEARCH_HISTORY_KEY = "shopzoneSearchHistory";
+
+let selectedCategory = "all";
+let cart = [];
+let wishlist = [];
+
+try {
+    const savedCart = JSON.parse(localStorage.getItem("shopzoneCart") || "[]");
+    const savedWishlist = JSON.parse(localStorage.getItem("shopzoneWishlist") || "[]");
+
+    cart = Array.isArray(savedCart) ? savedCart : [];
+    wishlist = Array.isArray(savedWishlist) ? savedWishlist : [];
+} catch (error) {
+    cart = [];
+    wishlist = [];
+}
+
+function normalizeText(value) {
+    return String(value || "")
+        .toLowerCase()
+        .replace(/[^\w\s]/g, "")
+        .trim();
+}
+
+/* SEARCH HISTORY */
+
+function getSearchHistory() {
+    try {
+        const history = JSON.parse(
+            localStorage.getItem(SEARCH_HISTORY_KEY) || "[]"
+        );
+
+        return Array.isArray(history) ? history : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveSearchHistory(value) {
+    const query = value.trim();
+    if (!query) return;
+
+    let history = getSearchHistory();
+
+    history = history.filter(item =>
+        String(item).toLowerCase() !== query.toLowerCase()
+    );
+
+    history.unshift(query);
+    history = history.slice(0, 10);
+
+    localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history));
+    showSearchHistory();
+}
+
+function escapeHistoryText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function showSearchHistory() {
+    const history = getSearchHistory();
+
+    if (!history.length) {
+        historyDropdown.innerHTML = "";
+        historyDropdown.classList.remove("show");
+        return;
+    }
+
+    historyDropdown.innerHTML = `
+        <div class="search-history-title">Recent Searches</div>
+
+        ${history.map((item, index) => `
+            <div class="search-history-item">
+                <span class="search-history-text"
+                    data-search-index="${index}">
+                    ${escapeHistoryText(item)}
+                </span>
+
+                <button type="button"
+                    class="remove-history"
+                    data-remove-index="${index}"
+                    aria-label="Remove search">
+                    ×
+                </button>
+            </div>
+        `).join("")}
+
+        <button type="button" class="clear-search-history">
+            Clear History
+        </button>
+    `;
+
+    historyDropdown.classList.add("show");
+}
+
+historyDropdown.addEventListener("click", event => {
+    const removeButton = event.target.closest("[data-remove-index]");
+
+    if (removeButton) {
+        const index = Number(removeButton.dataset.removeIndex);
+        const history = getSearchHistory();
+
+        history.splice(index, 1);
+        localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history));
+        showSearchHistory();
+        return;
+    }
+
+    if (event.target.closest(".clear-search-history")) {
+        localStorage.removeItem(SEARCH_HISTORY_KEY);
+        showSearchHistory();
+        return;
+    }
+
+    const searchItem = event.target.closest("[data-search-index]");
+
+    if (searchItem) {
+        const query = getSearchHistory()[
+            Number(searchItem.dataset.searchIndex)
+        ];
+
+        if (query) {
+            headerSearch.value = query;
+            searchInput.value = query;
+            performSearch();
+        }
+    }
+});
+
+headerSearch.addEventListener("focus", showSearchHistory);
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".search-box")) {
+        historyDropdown.classList.remove("show");
+    }
+});
+
+/* LOAD PRODUCTS */
+
+async function loadProducts() {
+    try {
+        resultCount.textContent = "Loading products...";
+
+        const response = await fetch("http://localhost:5000/api/products");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch products");
+        }
+
+        const result = await response.json();
+
+        if (!result.success || !Array.isArray(result.data)) {
+            throw new Error("Invalid products response");
+        }
+
+        products = result.data
+            .filter(item =>
+                !["Premium Laptop", "Sports Running Shoes"].includes(item.product_name)
+            )
+            .map(item => ({
+                id: item.product_id,
+                name: item.product_name,
+                category: categoryMap[item.category] || "electronics",
+                price: Number(item.price),
+                rating: null,
+                keywords: `${item.product_name} ${item.category} ${item.description || ""}`,
+                image: productImages[item.product_name] || "photo-1498049794561-7780e7231661"
+            }));
+
+        const params = new URLSearchParams(window.location.search);
+        const initialSearch = params.get("search");
+
+        if (initialSearch) {
+            headerSearch.value = initialSearch;
+            searchInput.value = initialSearch;
+        }
+
+        renderProducts();
+
+    } catch (error) {
+        console.error("Products API Error:", error);
+        resultCount.textContent = "Products unavailable";
+        grid.innerHTML = "";
+        emptyMessage.style.display = "block";
+        emptyMessage.querySelector("h2").textContent = "Unable to Load Products";
+        emptyMessage.querySelector("p").textContent =
+            "Please check that the ShopZone backend server is running.";
+    }
+}
+</script>
+
+<script>
+/* RENDER PRODUCTS */
+
+function renderProducts() {
+    const sortValue = sortSelect.value;
+
+    let displayedProducts = products.map((product, index) => ({
+        product,
+        originalIndex: index
+    }));
+
+    if (sortValue === "low") {
+        displayedProducts.sort((a, b) => a.product.price - b.product.price);
+    } else if (sortValue === "high") {
+        displayedProducts.sort((a, b) => b.product.price - a.product.price);
+    } else if (sortValue === "name") {
+        displayedProducts.sort((a, b) =>
+            a.product.name.localeCompare(b.product.name)
+        );
+    }
+
+    grid.innerHTML = "";
+
+    displayedProducts.forEach(({ product, originalIndex }) => {
+        const card = document.createElement("div");
+
+        const isWishlisted = wishlist.some(item =>
+            item.name === product.name
+        );
+
+        card.className = "catalog-card";
+        card.dataset.index = originalIndex;
+
+        const detailsParams = new URLSearchParams({
+            name: product.name,
+            category: product.category,
+            price: String(product.price),
+            rating: String(product.rating),
+            image: `https://images.unsplash.com/${product.image}?w=700&auto=format&fit=crop`
+        });
+
+        const detailsUrl = `product-details.html?${detailsParams.toString()}`;
+
+        card.innerHTML = `
+            <a class="product-detail-link"
+               href="${detailsUrl}"
+               aria-label="View details for ${product.name}">
+
+                <img
+                    src="https://images.unsplash.com/${product.image}?w=500&auto=format&fit=crop"
+                    alt="${product.name}"
+                    loading="lazy"
+                >
+
+                <p class="catalog-category">
+                    ${categoryNames[product.category] || product.category}
+                </p>
+
+                <h3>${product.name}</h3>
+            </a>
+
+            <p class="catalog-rating">
+                ${product.rating ? product.rating + " Rating" : "No ratings yet"}
+            </p>
+
+            <p class="catalog-price">
+                ₹${product.price.toLocaleString("en-IN")}
+            </p>
+
+            <div class="product-actions">
+                <button class="catalog-add-btn" type="button">
+                    Add to Cart
+                </button>
+
+                <button class="wishlist-btn ${isWishlisted ? "active" : ""}" type="button">
+                    <span class="heart">${isWishlisted ? "♥" : "♡"}</span>
+                    ${isWishlisted ? "Added to Wishlist" : "Add to Wishlist"}
+                </button>
+            </div>
+        `;
+
+        card.querySelector(".catalog-add-btn")
+            .addEventListener("click", () => addToCart(product));
+
+        card.querySelector(".wishlist-btn")
+            .addEventListener("click", () => addToWishlist(product));
+
+        grid.appendChild(card);
+    });
+
+    filterProducts();
+}
+
+/* CART */
+
+function updateCartCount() {
+    const total = cart.reduce((sum, item) => {
+        return sum + Math.max(0, Number(item.quantity) || 0);
+    }, 0);
+
+    cartLink.textContent = `Cart (${total})`;
+}
+
+function addToCart(product) {
+    const existing = cart.find(item =>
+        Number(item.product_id || item.id) === Number(product.id) ||
+        item.name === product.name
+    );
+
+    if (existing) {
+        existing.product_id = Number(product.id);
+        existing.id = Number(product.id);
+        existing.quantity = Number(existing.quantity || 0) + 1;
+        existing.name = product.name;
+        existing.price = Number(product.price);
+    } else {
+        cart.push({
+            product_id: Number(product.id),
+            id: Number(product.id),
+            name: product.name,
+            price: Number(product.price),
+            quantity: 1
+        });
+    }
+
+    try {
+        localStorage.setItem("shopzoneCart", JSON.stringify(cart));
+    } catch (error) {
+        alert("Cart could not be saved in this browser.");
+        return;
+    }
+
+    updateCartCount();
+    alert(product.name + " added to cart!");
+}
+
+/* WISHLIST */
+
+function updateWishlistCount() {
+    wishlistLink.textContent = `Wishlist (${wishlist.length})`;
+}
+
+function addToWishlist(product) {
+    const existingIndex = wishlist.findIndex(item =>
+        item.name === product.name
+    );
+
+    if (existingIndex !== -1) {
+        wishlist.splice(existingIndex, 1);
+    } else {
+        wishlist.push({
+            name: product.name,
+            price: product.price,
+            image: `https://images.unsplash.com/${product.image}?w=500&auto=format&fit=crop`
+        });
+    }
+
+    try {
+        localStorage.setItem("shopzoneWishlist", JSON.stringify(wishlist));
+    } catch (error) {
+        alert("Wishlist could not be saved in this browser.");
+        return;
+    }
+
+    updateWishlistCount();
+    renderProducts();
+}
+
+/* FILTER PRODUCTS */
+
+function filterProducts() {
+    const searchValue = normalizeText(searchInput.value);
+    let visibleCount = 0;
+
+    document.querySelectorAll(".catalog-card").forEach(card => {
+        const product = products[Number(card.dataset.index)];
+
+        if (!product) return;
+
+        const searchableText = normalizeText(
+            product.name + " " +
+            product.keywords + " " +
+            (categoryNames[product.category] || "")
+        );
+
+        const categoryMatch =
+            selectedCategory === "all" ||
+            product.category === selectedCategory;
+
+        const searchMatch =
+            !searchValue || searchableText.includes(searchValue);
+
+        const show = categoryMatch && searchMatch;
+
+        card.style.display = show ? "" : "none";
+
+        if (show) visibleCount++;
+    });
+
+    resultCount.textContent = `${visibleCount} Products`;
+
+    emptyMessage.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+    if (searchValue) {
+        catalogTitle.textContent = `Results for "${searchInput.value.trim()}"`;
+        catalogSubtitle.textContent = "Products matching your search at ShopZone.";
+    } else if (selectedCategory !== "all") {
+        catalogTitle.textContent = categoryNames[selectedCategory];
+        catalogSubtitle.textContent = "Explore products in this category.";
+    } else {
+        catalogTitle.textContent = "Explore All Products";
+        catalogSubtitle.textContent = "Discover your favourite products at ShopZone.";
+    }
+}
+
+/* CATEGORY FILTER */
+
+function selectCategory(category) {
+    selectedCategory = category;
+
+    filterButtons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.category === category
+        );
+    });
+
+    filterProducts();
+}
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        selectCategory(button.dataset.category);
+    });
+});
+
+/* SEARCH */
+
+function performSearch() {
+    const query = headerSearch.value.trim();
+
+    headerSearch.value = query;
+    searchInput.value = query;
+
+    if (query) {
+        saveSearchHistory(query);
+    }
+
+    filterProducts();
+    historyDropdown.classList.remove("show");
+}
+
+searchInput.addEventListener("input", () => {
+    headerSearch.value = searchInput.value;
+    filterProducts();
+});
+
+headerSearch.addEventListener("input", () => {
+    searchInput.value = headerSearch.value;
+    filterProducts();
+});
+
+searchButton.addEventListener("click", performSearch);
+
+headerSearch.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        performSearch();
+    }
+});
+
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        headerSearch.value = searchInput.value;
+        performSearch();
+    }
+});
+
+/* VOICE SEARCH */
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition = null;
+
+if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = function () {
+        voiceSearchButton.classList.add("listening");
+        voiceSearchButton.title = "Listening...";
+    };
+
+    recognition.onresult = function (event) {
+        const spokenText = event.results[0][0].transcript.trim();
+
+        headerSearch.value = spokenText;
+        searchInput.value = spokenText;
+
+        performSearch();
+    };
+
+    recognition.onerror = function (event) {
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            alert("Please allow microphone permission in your browser settings.");
+        } else if (event.error === "no-speech") {
+            alert("No speech detected. Please try again.");
+        } else {
+            alert("Voice search could not start. Please try again.");
+        }
+    };
+
+    recognition.onend = function () {
+        voiceSearchButton.classList.remove("listening");
+        voiceSearchButton.title = "Voice Search";
+    };
+
+} else {
+    voiceSearchButton.title = "Voice search is not supported in this browser";
+}
+
+voiceSearchButton.addEventListener("click", function () {
+    if (!recognition) {
+        alert("Voice search is not supported in this browser. Please use Chrome.");
+        return;
+    }
+
+    try {
+        recognition.start();
+    } catch (error) {
+        console.log("Voice search:", error.message);
+    }
+});
+
+sortSelect.addEventListener("change", renderProducts);
+
+/* INITIALIZE */
+
+function initializePage() {
+    const params = new URLSearchParams(window.location.search);
+    const requestedCategory = params.get("category");
+
+    const validCategories = [
+        "fashion", "electronics", "sports", "beauty",
+        "home", "shoes", "books", "toys"
+    ];
+
+    if (validCategories.includes(requestedCategory)) {
+        selectCategory(requestedCategory);
+    }
+
+    updateCartCount();
+    updateWishlistCount();
+    loadProducts();
+}
+
+initializePage();
+
+</script>
+
+<!-- SHOPZONE AI ASSISTANT -->
+<script src="js/ai-assistant.js"></script>
+
+</body>
+</html>

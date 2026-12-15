@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone | Product Details</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .details-page {
+            background: #F5F0FC;
+            min-height: 75vh;
+            padding: 40px 5%;
+        }
+
+        .details-container {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            border: 1px solid #E5DCEF;
+        }
+
+        .product-image {
+            min-height: 350px;
+            background: #F5F0FC;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .product-info h1 {
+            color: #38245C;
+            margin: 10px 0;
+        }
+
+        .product-category {
+            color: #7655A5;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .rating {
+            color: #A87520;
+            margin: 12px 0;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #38245C;
+            margin: 15px 0;
+        }
+
+        .product-description {
+            color: #777080;
+            line-height: 1.7;
+            margin: 15px 0;
+        }
+
+        .stock-status {
+            color: #228B45;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .quantity-box button {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 6px;
+            background: #E5D3FF;
+            color: #38245C;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .quantity-box span {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .detail-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .detail-buttons button {
+            flex: 1;
+            min-width: 140px;
+            padding: 13px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .add-cart-btn {
+            background: #E5D3FF;
+            color: #38245C;
+        }
+
+        .buy-now-btn {
+            background: #7655A5;
+            color: white;
+        }
+
+        .detail-buttons button:hover {
+            opacity: 0.85;
+        }
+
+        #productMessage {
+            margin-top: 18px;
+            color: #38245C;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #7655A5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            .details-container {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+
+            .product-image {
+                min-height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            🛍️ Shop<span>Zone</span>
+            <small>Shopping Made Simple</small>
+        </div>
+
+        <div class="header-actions">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="cart.html">Cart</a>
+        </div>
+    </header>
+
+    <!-- PRODUCT DETAILS -->
+    <main class="details-page">
+        <div style="max-width:1050px; margin:auto;">
+
+            <a href="products.html" class="back-link">
+                ← Back to Products
+            </a>
+
+            <div class="details-container">
+
+                <div class="product-image">
+                    <img id="productImage"
+                         src="https://placehold.co/600x500?text=ShopZone"
+                         alt="Product image">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category" id="productCategory">
+                        Product Category
+                    </span>
+
+                    <h1 id="productName">Product Name</h1>
+
+                    <div class="rating" id="productRating">
+                        ⭐ 4.5 / 5 - Demo Rating
+                    </div>
+
+                    <div class="product-price" id="productPrice">
+                        ₹0
+                    </div>
+
+                    <p class="product-description" id="productDescription">
+                        Explore this product at ShopZone.
+                        Quality products at great prices.
+                    </p>
+
+                    <p class="stock-status">
+                        ✓ In Stock (Demo Product)
+                    </p>
+
+                    <div class="quantity-box">
+                        <strong>Quantity:</strong>
+
+                        <button type="button" onclick="changeQuantity(-1)">−</button>
+                        <span id="quantity">1</span>
+                        <button type="button" onclick="changeQuantity(1)">+</button>
+                    </div>
+
+                    <div class="detail-buttons">
+                        <button class="add-cart-btn" type="button"
+                                onclick="addToCart(false)">
+                            Add to Cart
+                        </button>
+
+                        <button class="buy-now-btn" type="button"
+                                onclick="addToCart(true)">
+                            Buy Now
+                        </button>
+                    </div>
+
+                    <p id="productMessage" aria-live="polite"></p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>ShopZone</h2>
+        <p>Shopping Made Simple</p>
+        <p>© 2026 ShopZone. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Read the selected product details from the URL.
+        const params = new URLSearchParams(window.location.search);
+
+        const name = params.get("name");
+        const category = params.get("category");
+        const rawPrice = params.get("price");
+        const rawRating = params.get("rating");
+        const image = params.get("image");
+
+        const parsedPrice = Number(rawPrice);
+        const parsedRating = Number(rawRating);
+
+        // If this page is opened without a selected product, show a helpful message.
+        const hasProductDetails =
+            Boolean(name) &&
+            Boolean(category) &&
+            rawPrice !== null &&
+            Number.isFinite(parsedPrice) &&
+            parsedPrice > 0 &&
+            Boolean(image);
+
+        if (!hasProductDetails) {
+            document.querySelector(".product-info").innerHTML = `
+                <h1>Product not selected</h1>
+                <p class="product-description">
+                    Please go back to the products page and select a product.
+                </p>
+                <a class="back-link" href="products.html">← Browse Products</a>
+            `;
+            document.querySelector(".product-image").innerHTML = "🛍️";
+        } else {
+            const product = {
+                name: name,
+                category: category,
+                price: parsedPrice,
+                rating: Number.isFinite(parsedRating) ? parsedRating : 0,
+                image: image
+            };
+
+            document.getElementById("productName").textContent = product.name;
+            document.getElementById("productCategory").textContent =
+                product.category.replace(/-/g, " ");
+            document.getElementById("productPrice").textContent =
+                "₹" + product.price.toLocaleString("en-IN");
+            document.getElementById("productRating").textContent =
+                "⭐ " + product.rating + " / 5 - Demo Rating";
+            document.getElementById("productImage").src = product.image;
+            document.getElementById("productImage").alt = product.name;
+            document.getElementById("productDescription").textContent =
+                "Discover " + product.name + " in our " + product.category +
+                " collection. Explore quality products at great prices at ShopZone.";
+
+            window.selectedShopZoneProduct = product;
+        }
+
+        let quantity = 1;
+
+        function changeQuantity(value) {
+            quantity += value;
+
+            if (quantity < 1) quantity = 1;
+            if (quantity > 10) quantity = 10;
+
+            document.getElementById("quantity").textContent = quantity;
+        }
+
+        function addToCart(buyNow) {
+            const product = window.selectedShopZoneProduct;
+
+            if (!product) {
+                document.getElementById("productMessage").textContent =
+                    "Please select a product first.";
+                return;
+            }
+
+            let cart = [];
+
+            try {
+                const savedCart = JSON.parse(
+                    localStorage.getItem("shopzoneCart") || "[]"
+                );
+                cart = Array.isArray(savedCart) ? savedCart : [];
+            } catch (error) {
+                cart = [];
+            }
+
+            const existingProduct = cart.find(
+                item => item.name === product.name
+            );
+
+            if (existingProduct) {
+                existingProduct.quantity =
+                    (Number(existingProduct.quantity) || 0) + quantity;
+            } else {
+                cart.push({
+                    name: product.name,
+                    price: product.price,
+                    quantity: quantity
+                });
+            }
+
+            try {
+                localStorage.setItem("shopzoneCart", JSON.stringify(cart));
+            } catch (error) {
+                document.getElementById("productMessage").textContent =
+                    "Unable to update cart in this browser.";
+                return;
+            }
+
+            if (buyNow === true) {
+                window.location.assign("./checkout.html");
+            } else {
+                document.getElementById("productMessage").textContent =
+                    "✓ Product added to your cart successfully!";
+            }
+        }
+    </script>
+
+</body>
+</html>

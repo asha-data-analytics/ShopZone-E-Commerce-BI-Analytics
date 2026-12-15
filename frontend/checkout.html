@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone | Checkout</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .checkout-page {
+            padding: 35px 5%;
+            min-height: 70vh;
+            background: #F5F0FC;
+        }
+
+        .checkout-page h1 {
+            color: #38245C;
+            margin-bottom: 25px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .checkout-form, .order-summary {
+            background: white;
+            padding: 25px;
+            border: 1px solid #E5DCEF;
+            border-radius: 12px;
+        }
+
+        .checkout-form h2, .order-summary h2 {
+            color: #38245C;
+            margin-bottom: 20px;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #292235;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E5DCEF;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #7655A5;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #E5DCEF;
+            font-size: 14px;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #E5DCEF;
+            color: #38245C;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .place-order-btn, .success-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #7655A5;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        .place-order-btn:hover, .success-btn:hover {
+            background: #38245C;
+        }
+
+        .empty-message, .success-message {
+            background: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #E5DCEF;
+        }
+
+        .empty-message h2, .success-message h2 {
+            color: #38245C;
+            margin-bottom: 12px;
+        }
+
+        .empty-message a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #7655A5;
+        }
+
+        .demo-note {
+            color: #777080;
+            font-size: 12px;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .success-message p { margin: 10px 0; }
+        .success-actions { max-width: 300px; margin: auto; }
+
+        @media (max-width: 750px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        Shop<span>Zone</span>
+        <small>Shopping Made Simple</small>
+    </div>
+
+    <div class="header-actions">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="orders.html">My Orders</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</header>
+
+<main class="checkout-page">
+    <h1>Checkout</h1>
+    <div id="checkoutContent"></div>
+</main>
+
+<footer class="footer">
+    <h2>ShopZone</h2>
+    <p>Shopping Made Simple</p>
+    <p>© 2026 ShopZone. All Rights Reserved.</p>
+</footer>
+
+<script>
+const checkoutContent = document.getElementById("checkoutContent");
+
+let cart = [];
+
+try {
+    const savedCart = JSON.parse(
+        localStorage.getItem("shopzoneCart") || "[]"
+    );
+    cart = Array.isArray(savedCart) ? savedCart : [];
+} catch (error) {
+    cart = [];
+}
+
+function formatPrice(amount) {
+    return "₹" + Number(amount).toLocaleString("en-IN");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function showCheckout() {
+    if (cart.length === 0) {
+        checkoutContent.innerHTML = `
+            <div class="empty-message">
+                <h2>Your Cart is Empty!</h2>
+                <p>Add products before checkout.</p>
+                <a href="products.html">Continue Shopping</a>
+            </div>
+        `;
+        return;
+    }
+
+    let total = 0;
+    let totalQuantity = 0;
+
+    const itemsHTML = cart.map(item => {
+        const price = Math.max(0, Number(item.price) || 0);
+        const quantity = Math.max(
+            1,
+            Math.floor(Number(item.quantity) || 1)
+        );
+
+        const itemTotal = price * quantity;
+        total += itemTotal;
+        totalQuantity += quantity;
+
+        return `
+            <div class="order-item">
+                <span>
+                    ${escapeHTML(item.name || "Product")} × ${quantity}
+                </span>
+                <strong>${formatPrice(itemTotal)}</strong>
+            </div>
+        `;
+    }).join("");
+
+    checkoutContent.innerHTML = `
+        <div class="checkout-layout">
+
+            <form class="checkout-form" id="checkoutForm">
+                <h2>Delivery Information</h2>
+
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName"
+                        placeholder="Enter your name"
+                        maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="tel" id="customerPhone"
+                        placeholder="Enter 10-digit phone number"
+                        pattern="[0-9]{10}" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Net Banking">Net Banking</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAddress">Delivery Address</label>
+                    <textarea id="customerAddress"
+                        placeholder="Enter delivery address"
+                        maxlength="250" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerCity">City</label>
+                    <input type="text" id="customerCity"
+                        placeholder="Enter city"
+                        maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPincode">PIN Code</label>
+                    <input type="text" id="customerPincode"
+                        placeholder="Enter 6-digit PIN code"
+                        pattern="[0-9]{6}" maxlength="6" required>
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    Place Demo Order
+                </button>
+
+                <p class="demo-note">
+                    Project demonstration only. Do not enter real personal
+                    information. No actual payment or delivery will take place.
+                </p>
+            </form>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+
+                <div class="order-item">
+                    <span>Total Products</span>
+                    <strong>${totalQuantity}</strong>
+                </div>
+
+                ${itemsHTML}
+
+                <div class="order-total">
+                    <span>Total</span>
+                    <span>${formatPrice(total)}</span>
+                </div>
+            </div>
+
+        </div>
+    `;
+
+    document.getElementById("checkoutForm")
+        .addEventListener("submit", placeDemoOrder);
+}
+
+async function placeDemoOrder(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    try {
+        const productsResponse = await fetch(
+            "http://localhost:5000/api/products"
+        );
+
+        if (!productsResponse.ok) {
+            throw new Error("Could not load products from server.");
+        }
+
+        const productsResult = await productsResponse.json();
+
+        if (!productsResult.success ||
+            !Array.isArray(productsResult.data)) {
+            throw new Error("Invalid products response from server.");
+        }
+
+        const productsByName = new Map(
+            productsResult.data.map(product => [
+                String(product.product_name || "").trim().toLowerCase(),
+                Number(product.product_id)
+            ])
+        );
+
+        // Use the actual database product ID.
+        const items = cart.map(item => {
+            const productId = Number(
+                item.product_id ||
+                item.id ||
+                productsByName.get(
+                    String(item.name || "").trim().toLowerCase()
+                )
+            );
+
+            return {
+                product_id: productId,
+                quantity: Math.max(
+                    1,
+                    Math.floor(Number(item.quantity) || 1)
+                )
+            };
+        });
+
+        if (items.some(item =>
+            !Number.isInteger(item.product_id) ||
+            item.product_id <= 0
+        )) {
+            alert(
+                "A cart product could not be matched with the database. " +
+                "Remove that item and add it again from Products."
+            );
+            return;
+        }
+
+        const paymentMethod =
+            document.getElementById("paymentMethod").value;
+
+        const orderData = {
+            customer_id: 2,
+            items: items,
+            payment_method: paymentMethod
+        };
+
+        const response = await fetch(
+            "http://localhost:5000/api/orders",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(orderData)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            alert(result.message || "Order could not be placed.");
+            return;
+        }
+
+        localStorage.removeItem("shopzoneCart");
+        cart = [];
+
+        checkoutContent.innerHTML = `
+            <div class="success-message">
+                <h2>Order Successful!</h2>
+
+                <p>Your ShopZone order has been saved in MySQL.</p>
+                <p><strong>Order ID:</strong> ${escapeHTML(result.order_id)}</p>
+                <p><strong>Total:</strong> ${formatPrice(result.total_amount)}</p>
+                <p><strong>Status:</strong> ${escapeHTML(result.order_status)}</p>
+
+                <div class="success-actions">
+                    <a href="orders.html" class="success-btn">
+                        View My Orders
+                    </a>
+                    <a href="index.html" class="success-btn">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        `;
+
+    } catch (error) {
+        console.error("Checkout error:", error);
+        alert(
+            error.message ||
+            "Server connection failed. Please check your backend."
+        );
+    }
+}
+
+showCheckout();
+</script>
+
+</body>
+</html>

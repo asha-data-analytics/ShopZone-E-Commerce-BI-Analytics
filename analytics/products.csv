@@ -1,0 +1,37 @@
+product_id,product_name,category,price,stock,description,created_at,cost_price
+1,"Wireless Headphones",Electronics,1499.00,25,"Wireless Bluetooth headphones","2026-11-19 13:12:15",1049.30
+2,"Smart Watch",Electronics,2499.00,15,"Smart watch with multiple features","2026-11-19 13:12:15",1749.30
+3,Laptop,Electronics,45999.00,10,"Laptop for daily use","2026-11-19 13:12:15",32199.30
+4,"Sports Shoes",Shoes,1999.00,30,"Comfortable sports shoes","2026-11-19 13:12:15",1399.30
+5,"Bluetooth Speaker",Electronics,1999.00,20,"Portable Bluetooth Speaker","2026-11-19 14:30:09",1399.30
+6,"Classic Cotton T-Shirt",Fashion,699.00,50,"Cotton casual t-shirt","2026-12-07 09:17:53",489.30
+7,"Men's Casual Shirt",Fashion,999.00,40,"Men casual shirt","2026-12-07 09:17:53",699.30
+8,"Women's Denim Jeans",Fashion,1299.00,35,"Denim jeans","2026-12-07 09:17:53",909.30
+9,"Women's Party Dress",Fashion,1799.00,25,"Party wear dress","2026-12-07 09:17:53",1259.30
+10,Smartphone,Electronics,15999.00,20,"Android smartphone","2026-12-07 09:17:53",11199.30
+11,"Premium Laptop",Electronics,45999.00,15,"Premium laptop computer","2026-12-07 09:17:53",32199.30
+12,"Wireless Earbuds",Electronics,1999.00,45,"Bluetooth wireless earbuds","2026-12-07 09:17:53",1399.30
+13,"Cricket Bat",Sports,1899.00,30,"Cricket bat","2026-12-07 09:17:53",1329.30
+14,Football,Sports,899.00,40,Football,"2026-12-07 09:17:53",629.30
+15,"Yoga Mat",Sports,599.00,50,"Exercise yoga mat","2026-12-07 09:17:53",419.30
+16,"Gym Dumbbells",Sports,1499.00,25,"Fitness dumbbells","2026-12-07 09:17:53",1049.30
+17,"Makeup Kit",Beauty,999.00,35,"Makeup cosmetics kit","2026-12-07 09:17:53",699.30
+18,"Skincare Set",Beauty,799.00,40,"Skincare products set","2026-12-07 09:17:53",559.30
+19,"Hair Care Products",Beauty,649.00,30,"Hair care collection","2026-12-07 09:17:53",454.30
+20,"Perfume Collection",Beauty,1199.00,25,"Perfume collection","2026-12-07 09:17:53",839.30
+21,"Modern Sofa","Home & Kitchen",18999.00,10,"Modern living room sofa","2026-12-07 09:17:53",13299.30
+22,"Kitchen Appliances Set","Home & Kitchen",2499.00,20,"Kitchen appliances","2026-12-07 09:17:53",1749.30
+23,"Decorative Table Lamp","Home & Kitchen",1299.00,25,"Decorative lamp","2026-12-07 09:17:53",909.30
+24,"Premium Bedsheet","Home & Kitchen",999.00,40,"Premium bedsheet","2026-12-07 09:17:53",699.30
+25,"Sports Running Shoes",Shoes,1999.00,35,"Running sports shoes","2026-12-07 09:17:53",1399.30
+26,"Women's Fashion Heels",Shoes,1299.00,25,"Fashion heels","2026-12-07 09:17:53",909.30
+27,"Travel Handbag",Shoes,1599.00,30,"Travel handbag","2026-12-07 09:17:53",1119.30
+28,"Classic Wrist Watch",Shoes,2199.00,20,"Classic wrist watch","2026-12-07 09:17:53",1539.30
+29,"Popular Reading Novel",Books,499.00,50,"Fiction reading novel","2026-12-07 09:17:53",349.30
+30,"Notebook Set",Books,299.00,60,"Notebook stationery set","2026-12-07 09:17:53",209.30
+31,"Pen Collection",Books,199.00,70,"Pen collection","2026-12-07 09:17:53",139.30
+32,"Office Supplies Kit",Books,599.00,40,"Office stationery kit","2026-12-07 09:17:53",419.30
+33,"Teddy Bear",Toys,599.00,30,"Soft teddy bear","2026-12-07 09:17:53",419.30
+34,"Building Blocks Set",Toys,799.00,25,"Building blocks toy","2026-12-07 09:17:53",559.30
+35,"Baby Clothing Set",Toys,899.00,20,"Baby clothing set","2026-12-07 09:17:53",629.30
+36,"Family Board Game",Toys,799.00,25,"Family board game","2026-12-07 09:17:53",559.30
