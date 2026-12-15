@@ -83,30 +83,30 @@ Maharshi Dayanand University (MDU)
 ### Homepage
 ![Homepage](screenshots/Screenshot%202026-12-15%20155441.png)
 
-### Login Page
+###  Products Page
 ![Login](screenshots/Screenshot%202026-12-15%20155814.png)
 
-### Products Page
+###  Login Page
 ![Products](screenshots/Screenshot%202026-12-15%20155915.png)
 
-### Cart Page
+### Payment Page
 ![Cart](screenshots/Screenshot%202026-12-15%20160007.png)
 
-### Checkout Page
+### My Orders Page
 ![Checkout](screenshots/Screenshot%202026-12-15%20160051.png)
 
-### Payment Page
+### Shopping Cart
 ![Payment](screenshots/Screenshot%202026-12-15%20160139.png)
 
-### My Account & Orders
+### Checkout Page
 ![Account](screenshots/Screenshot%202026-12-15%20160254.png)
 
 ### AI Shopping Assistant
 ![AI Assistant](screenshots/Screenshot%202026-12-15%20160350.png)
 
-### Voice Search
+### AI Product Suggestions
 ![Voice Search](screenshots/Screenshot%202026-12-15%20160426.png)
 
-### Power BI Dashboard
+### Product Search – Search Bar & Voice Search
 ![Power BI](screenshots/Screenshot%202026-12-15%20160457.png)
 
